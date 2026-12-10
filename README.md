@@ -124,18 +124,4 @@ The dataset is licensed under CC BY 4.0. The canonical citation is:
 
 > Bohanec, M. (1988) *Car Evaluation* [Dataset]. UCI Machine Learning Repository. doi:10.24432/C5JP48.
 
----
 
-## AI assistance disclosure
-
-Generative AI was used for drafting and editing assistance. The rule design, experiment configuration, interpretation, error analysis and final checks were reviewed by the author, who remains responsible for the work.
-
----
-
-## Before uploading
-
-1. Check that the repository visibility matches what you need for submission.
-2. Add the public repository link to page 1 of the final Word document if required.
-3. Export a fresh PDF only after any final edits.
-4. Run the test suite one last time.
-5. Confirm the paper's word count, tables and figures still match the brief.
