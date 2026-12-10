@@ -1,0 +1,42 @@
+2026-12-05 21:32:09 | INFO    | ========================================================================
+2026-12-05 21:32:09 | INFO    | CPU5006 rule-based car evaluation experiment
+2026-12-05 21:32:09 | INFO    | Python 3.14.0 | pandas 3.1.1 | numpy 2.3.5
+2026-12-05 21:32:09 | INFO    | ========================================================================
+2026-12-05 21:32:09 | INFO    | Acquiring dataset from C:\Users\ebads\OneDrive\Documents\Default Project\car-rule-based-ai\data\car.data
+2026-12-05 21:32:09 | INFO    | Loaded 1728 records and 6 features
+2026-12-05 21:32:09 | INFO    | Class counts: {'unacc': 1210, 'acc': 384, 'good': 69, 'vgood': 65}
+2026-12-05 21:32:09 | INFO    | Stratified sample written to C:\Users\ebads\OneDrive\Documents\Default Project\car-rule-based-ai\data\car_sample.csv
+2026-12-05 21:32:09 | INFO    | Running stratified 80/20 hold-out experiment ...
+2026-12-05 21:32:36 | INFO    | Algorithm 2 calibrated thresholds: [15, 55, 85]
+2026-12-05 21:32:36 | INFO    | Algorithm 1 (HDL) | accuracy=0.9509 | macro-F1=0.9660 | weighted-F1=0.9524
+2026-12-05 21:32:36 | INFO    | Algorithm 2 (WSES) | accuracy=0.9220 | macro-F1=0.8804 | weighted-F1=0.9232
+2026-12-05 21:32:36 | INFO    | McNemar: statistic=1.8409, p=0.1748, discordant=44
+2026-12-05 21:32:36 | INFO    | Running 5-fold stratified cross-validation ...
+2026-12-05 21:34:47 | INFO    | Algorithm 1 CV | accuracy=0.9537 +/- 0.0126 | macro-F1=0.9680 +/- 0.0082
+2026-12-05 21:34:47 | INFO    | Algorithm 2 CV | accuracy=0.9167 +/- 0.0117 | macro-F1=0.8860 +/- 0.0303
+2026-12-05 21:34:47 | INFO    | Results saved to C:\Users\ebads\OneDrive\Documents\Default Project\car-rule-based-ai\outputs\results.json
+2026-12-05 21:34:47 | INFO    | Predictions saved to C:\Users\ebads\OneDrive\Documents\Default Project\car-rule-based-ai\outputs\predictions.csv
+2026-12-05 21:34:47 | INFO    | Generating figures ...
+2026-12-05 21:34:50 | INFO    | Figures written to C:\Users\ebads\OneDrive\Documents\Default Project\car-rule-based-ai\outputs\figures
+2026-12-05 21:34:50 | INFO    | Experiment completed in 160.94 seconds
+2026-12-05 21:57:15 | INFO    | ========================================================================
+2026-12-05 21:57:15 | INFO    | CPU5006 rule-based car evaluation experiment
+2026-12-05 21:57:15 | INFO    | Python 3.14.0 | pandas 3.1.1 | numpy 2.3.5
+2026-12-05 21:57:15 | INFO    | ========================================================================
+2026-12-05 21:57:15 | INFO    | Acquiring dataset from C:\Users\ebads\OneDrive\Documents\Default Project\car-rule-based-ai\data\car.data
+2026-12-05 21:57:15 | INFO    | Loaded 1728 records and 6 features
+2026-12-05 21:57:15 | INFO    | Class counts: {'unacc': 1210, 'acc': 384, 'good': 69, 'vgood': 65}
+2026-12-05 21:57:15 | INFO    | Stratified sample written to C:\Users\ebads\OneDrive\Documents\Default Project\car-rule-based-ai\data\car_sample.csv
+2026-12-05 21:57:15 | INFO    | Running stratified 80/20 hold-out experiment ...
+2026-12-05 21:57:42 | INFO    | Algorithm 2 calibrated thresholds: [15, 55, 85]
+2026-12-05 21:57:42 | INFO    | Algorithm 1 (HDL) | accuracy=0.9509 | macro-F1=0.9660 | weighted-F1=0.9524
+2026-12-05 21:57:42 | INFO    | Algorithm 2 (WSES) | accuracy=0.9220 | macro-F1=0.8804 | weighted-F1=0.9232
+2026-12-05 21:57:42 | INFO    | McNemar: statistic=1.8409, p=0.1748, discordant=44
+2026-12-05 21:57:42 | INFO    | Running 5-fold stratified cross-validation ...
+2026-12-05 21:59:54 | INFO    | Algorithm 1 CV | accuracy=0.9537 +/- 0.0126 | macro-F1=0.9680 +/- 0.0082
+2026-12-05 21:59:54 | INFO    | Algorithm 2 CV | accuracy=0.9167 +/- 0.0117 | macro-F1=0.8860 +/- 0.0303
+2026-12-05 21:59:54 | INFO    | Results saved to C:\Users\ebads\OneDrive\Documents\Default Project\car-rule-based-ai\outputs\results.json
+2026-12-05 21:59:54 | INFO    | Predictions saved to C:\Users\ebads\OneDrive\Documents\Default Project\car-rule-based-ai\outputs\predictions.csv
+2026-12-05 21:59:54 | INFO    | Generating figures ...
+2026-12-05 21:59:58 | INFO    | Figures written to C:\Users\ebads\OneDrive\Documents\Default Project\car-rule-based-ai\outputs\figures
+2026-12-05 21:59:58 | INFO    | Experiment completed in 162.68 seconds

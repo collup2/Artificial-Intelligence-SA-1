@@ -1,0 +1,1288 @@
+{
+  "metadata": {
+    "title": "Hierarchical decision lists versus weighted scoring for rule-based car evaluation",
+    "module": "CPU5006 Artificial Intelligence",
+    "assessment": "S1 Rule-Based AI Scientific Research",
+    "dataset": "Car Evaluation (UCI Machine Learning Repository)",
+    "dataset_doi": "10.24432/C5JP48",
+    "random_state": 42,
+    "test_size": 0.2,
+    "cv_folds": 5,
+    "run_started_utc": "2026-12-05T17:57:15.589266+00:00",
+    "python_version": "3.14.0",
+    "pandas_version": "3.1.1",
+    "numpy_version": "2.3.5"
+  },
+  "dataset_summary": {
+    "n_records": 1728,
+    "n_features": 6,
+    "n_classes": 4,
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "class_counts": {
+      "unacc": 1210,
+      "acc": 384,
+      "good": 69,
+      "vgood": 65
+    },
+    "class_percentages": {
+      "unacc": 70.02,
+      "acc": 22.22,
+      "good": 3.99,
+      "vgood": 3.76
+    },
+    "class_imbalance_ratio": 18.62,
+    "feature_summary": {
+      "buying": {
+        "levels": 4,
+        "values": [
+          "high",
+          "low",
+          "med",
+          "vhigh"
+        ]
+      },
+      "maint": {
+        "levels": 4,
+        "values": [
+          "high",
+          "low",
+          "med",
+          "vhigh"
+        ]
+      },
+      "doors": {
+        "levels": 4,
+        "values": [
+          "2",
+          "3",
+          "4",
+          "5more"
+        ]
+      },
+      "persons": {
+        "levels": 3,
+        "values": [
+          "2",
+          "4",
+          "more"
+        ]
+      },
+      "lug_boot": {
+        "levels": 3,
+        "values": [
+          "big",
+          "med",
+          "small"
+        ]
+      },
+      "safety": {
+        "levels": 3,
+        "values": [
+          "high",
+          "low",
+          "med"
+        ]
+      }
+    }
+  },
+  "holdout": {
+    "train_size": 1382,
+    "test_size": 346,
+    "thresholds": [
+      15,
+      55,
+      85
+    ],
+    "metrics": {
+      "Algorithm 1 (HDL)": {
+        "accuracy": 0.9508670520231214,
+        "precision_macro": 0.9547872340425532,
+        "recall_macro": 0.9824380165289256,
+        "f1_macro": 0.9660455564321224,
+        "precision_weighted": 0.9597527979338335,
+        "recall_weighted": 0.9508670520231214,
+        "f1_weighted": 0.9524150502838853,
+        "cohen_kappa": 0.8979935140384648,
+        "mcc": 0.903385866445604,
+        "per_class": {
+          "unacc": {
+            "precision": 1.0,
+            "recall": 0.9297520661157025,
+            "f1": 0.9635974304068522,
+            "support": 242
+          },
+          "acc": {
+            "precision": 0.8191489361702128,
+            "recall": 1.0,
+            "f1": 0.9005847953216374,
+            "support": 77
+          },
+          "good": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 14
+          },
+          "vgood": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 13
+          }
+        },
+        "confusion_matrix": [
+          [
+            225,
+            17,
+            0,
+            0
+          ],
+          [
+            0,
+            77,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            14,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            13
+          ]
+        ],
+        "n_samples": 346
+      },
+      "Algorithm 2 (WSES)": {
+        "accuracy": 0.9219653179190751,
+        "precision_macro": 0.8676160337552743,
+        "recall_macro": 0.8950708382526564,
+        "f1_macro": 0.8804232100669743,
+        "precision_weighted": 0.924970579985854,
+        "recall_weighted": 0.9219653179190751,
+        "f1_weighted": 0.9231949812808528,
+        "cohen_kappa": 0.8326076439283987,
+        "mcc": 0.8330074425361381,
+        "per_class": {
+          "unacc": {
+            "precision": 0.9704641350210971,
+            "recall": 0.9504132231404959,
+            "f1": 0.9603340292275574,
+            "support": 242
+          },
+          "acc": {
+            "precision": 0.8125,
+            "recall": 0.8441558441558441,
+            "f1": 0.8280254777070064,
+            "support": 77
+          },
+          "good": {
+            "precision": 0.6875,
+            "recall": 0.7857142857142857,
+            "f1": 0.7333333333333333,
+            "support": 14
+          },
+          "vgood": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 13
+          }
+        },
+        "confusion_matrix": [
+          [
+            230,
+            12,
+            0,
+            0
+          ],
+          [
+            7,
+            65,
+            5,
+            0
+          ],
+          [
+            0,
+            3,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            13
+          ]
+        ],
+        "n_samples": 346
+      }
+    },
+    "mcnemar": {
+      "both_correct": 302,
+      "a_correct_b_wrong": 27,
+      "a_wrong_b_correct": 17,
+      "both_wrong": 0,
+      "discordant_pairs": 44,
+      "statistic": 1.8409090909090908,
+      "p_value": 0.17484443361041477,
+      "exact_p_value": null,
+      "significant_at_0_05": false
+    },
+    "rule_usage_algorithm_1": {
+      "R8": 9,
+      "R1": 111,
+      "R5": 12,
+      "R9": 94,
+      "R2": 82,
+      "R6": 13,
+      "R4": 18,
+      "R7": 5,
+      "R3": 2
+    },
+    "score_by_class_algorithm_2": {
+      "unacc": {
+        "mean": -81.77685950413223,
+        "std": 64.22813173585959,
+        "min": -225.0,
+        "max": 35.0
+      },
+      "acc": {
+        "mean": 28.896103896103895,
+        "std": 13.441475889734976,
+        "min": 0.0,
+        "max": 55.0
+      },
+      "good": {
+        "mean": 60.0,
+        "std": 8.770580193070291,
+        "min": 50.0,
+        "max": 75.0
+      },
+      "vgood": {
+        "mean": 100.76923076923077,
+        "std": 5.7177187489686565,
+        "min": 95.0,
+        "max": 110.0
+      }
+    }
+  },
+  "cross_validation": {
+    "folds": [
+      {
+        "fold": 1,
+        "thresholds": [
+          15,
+          56,
+          85
+        ],
+        "algorithm_1": {
+          "accuracy": 0.9653179190751445,
+          "precision_macro": 0.9662921348314607,
+          "recall_macro": 0.987603305785124,
+          "f1_macro": 0.9755717786399837,
+          "precision_weighted": 0.9699941547054621,
+          "recall_weighted": 0.9653179190751445,
+          "f1_weighted": 0.9661306143551378,
+          "cohen_kappa": 0.9269502797424258,
+          "mcc": 0.92979237518296,
+          "per_class": {
+            "unacc": {
+              "precision": 1.0,
+              "recall": 0.9504132231404959,
+              "f1": 0.9745762711864406,
+              "support": 242
+            },
+            "acc": {
+              "precision": 0.8651685393258427,
+              "recall": 1.0,
+              "f1": 0.927710843373494,
+              "support": 77
+            },
+            "good": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 14
+            },
+            "vgood": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            }
+          },
+          "confusion_matrix": [
+            [
+              230,
+              12,
+              0,
+              0
+            ],
+            [
+              0,
+              77,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              14,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              13
+            ]
+          ],
+          "n_samples": 346
+        },
+        "algorithm_2": {
+          "accuracy": 0.9017341040462428,
+          "precision_macro": 0.9236911307673918,
+          "recall_macro": 0.856404958677686,
+          "f1_macro": 0.8792481932103585,
+          "precision_weighted": 0.9097498960145595,
+          "recall_weighted": 0.9017341040462428,
+          "f1_weighted": 0.9031001420283902,
+          "cohen_kappa": 0.7887895436101835,
+          "mcc": 0.7904045607874642,
+          "per_class": {
+            "unacc": {
+              "precision": 0.9531914893617022,
+              "recall": 0.9256198347107438,
+              "f1": 0.939203354297694,
+              "support": 242
+            },
+            "acc": {
+              "precision": 0.7415730337078652,
+              "recall": 0.8571428571428571,
+              "f1": 0.7951807228915663,
+              "support": 77
+            },
+            "good": {
+              "precision": 1.0,
+              "recall": 0.6428571428571429,
+              "f1": 0.782608695652174,
+              "support": 14
+            },
+            "vgood": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            }
+          },
+          "confusion_matrix": [
+            [
+              224,
+              18,
+              0,
+              0
+            ],
+            [
+              11,
+              66,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              9,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              13
+            ]
+          ],
+          "n_samples": 346
+        }
+      },
+      {
+        "fold": 2,
+        "thresholds": [
+          15,
+          55,
+          85
+        ],
+        "algorithm_1": {
+          "accuracy": 0.9508670520231214,
+          "precision_macro": 0.9547872340425532,
+          "recall_macro": 0.9824380165289256,
+          "f1_macro": 0.9660455564321224,
+          "precision_weighted": 0.9597527979338335,
+          "recall_weighted": 0.9508670520231214,
+          "f1_weighted": 0.9524150502838853,
+          "cohen_kappa": 0.8979935140384648,
+          "mcc": 0.903385866445604,
+          "per_class": {
+            "unacc": {
+              "precision": 1.0,
+              "recall": 0.9297520661157025,
+              "f1": 0.9635974304068522,
+              "support": 242
+            },
+            "acc": {
+              "precision": 0.8191489361702128,
+              "recall": 1.0,
+              "f1": 0.9005847953216374,
+              "support": 77
+            },
+            "good": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 14
+            },
+            "vgood": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            }
+          },
+          "confusion_matrix": [
+            [
+              225,
+              17,
+              0,
+              0
+            ],
+            [
+              0,
+              77,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              14,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              13
+            ]
+          ],
+          "n_samples": 346
+        },
+        "algorithm_2": {
+          "accuracy": 0.9219653179190751,
+          "precision_macro": 0.8912089013632718,
+          "recall_macro": 0.9185360094451004,
+          "f1_macro": 0.9038821332519265,
+          "precision_weighted": 0.9272401741057149,
+          "recall_weighted": 0.9219653179190751,
+          "f1_weighted": 0.9236980871647669,
+          "cohen_kappa": 0.8348623853211009,
+          "mcc": 0.836552543648949,
+          "per_class": {
+            "unacc": {
+              "precision": 0.9741379310344828,
+              "recall": 0.9338842975206612,
+              "f1": 0.9535864978902954,
+              "support": 242
+            },
+            "acc": {
+              "precision": 0.7906976744186046,
+              "recall": 0.8831168831168831,
+              "f1": 0.8343558282208589,
+              "support": 77
+            },
+            "good": {
+              "precision": 0.8,
+              "recall": 0.8571428571428571,
+              "f1": 0.8275862068965517,
+              "support": 14
+            },
+            "vgood": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            }
+          },
+          "confusion_matrix": [
+            [
+              226,
+              16,
+              0,
+              0
+            ],
+            [
+              6,
+              68,
+              3,
+              0
+            ],
+            [
+              0,
+              2,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              13
+            ]
+          ],
+          "n_samples": 346
+        }
+      },
+      {
+        "fold": 3,
+        "thresholds": [
+          15,
+          55,
+          85
+        ],
+        "algorithm_1": {
+          "accuracy": 0.9393063583815029,
+          "precision_macro": 0.9464285714285714,
+          "recall_macro": 0.9783057851239669,
+          "f1_macro": 0.9586609071274298,
+          "precision_weighted": 0.9523121387283237,
+          "recall_weighted": 0.9393063583815029,
+          "f1_weighted": 0.9415715552004394,
+          "cohen_kappa": 0.8754179311763798,
+          "mcc": 0.8832939765252102,
+          "per_class": {
+            "unacc": {
+              "precision": 1.0,
+              "recall": 0.9132231404958677,
+              "f1": 0.9546436285097192,
+              "support": 242
+            },
+            "acc": {
+              "precision": 0.7857142857142857,
+              "recall": 1.0,
+              "f1": 0.88,
+              "support": 77
+            },
+            "good": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 14
+            },
+            "vgood": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            }
+          },
+          "confusion_matrix": [
+            [
+              221,
+              21,
+              0,
+              0
+            ],
+            [
+              0,
+              77,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              14,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              13
+            ]
+          ],
+          "n_samples": 346
+        },
+        "algorithm_2": {
+          "accuracy": 0.9075144508670521,
+          "precision_macro": 0.8345029239766082,
+          "recall_macro": 0.8628984651711924,
+          "f1_macro": 0.8470631005047865,
+          "precision_weighted": 0.917144981915289,
+          "recall_weighted": 0.9075144508670521,
+          "f1_weighted": 0.9106028393765695,
+          "cohen_kappa": 0.8065384144956405,
+          "mcc": 0.8097225102508087,
+          "per_class": {
+            "unacc": {
+              "precision": 0.9824561403508771,
+              "recall": 0.9256198347107438,
+              "f1": 0.9531914893617022,
+              "support": 242
+            },
+            "acc": {
+              "precision": 0.7555555555555555,
+              "recall": 0.8831168831168831,
+              "f1": 0.8143712574850299,
+              "support": 77
+            },
+            "good": {
+              "precision": 0.6,
+              "recall": 0.6428571428571429,
+              "f1": 0.6206896551724138,
+              "support": 14
+            },
+            "vgood": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            }
+          },
+          "confusion_matrix": [
+            [
+              224,
+              17,
+              1,
+              0
+            ],
+            [
+              4,
+              68,
+              5,
+              0
+            ],
+            [
+              0,
+              5,
+              9,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              13
+            ]
+          ],
+          "n_samples": 346
+        }
+      },
+      {
+        "fold": 4,
+        "thresholds": [
+          15,
+          55,
+          85
+        ],
+        "algorithm_1": {
+          "accuracy": 0.9449275362318841,
+          "precision_macro": 0.9505208333333334,
+          "recall_macro": 0.9803719008264463,
+          "f1_macro": 0.9623282988377152,
+          "precision_weighted": 0.9558272946859904,
+          "recall_weighted": 0.9449275362318841,
+          "f1_weighted": 0.9468266103134646,
+          "cohen_kappa": 0.8856599626715973,
+          "mcc": 0.8923308265479686,
+          "per_class": {
+            "unacc": {
+              "precision": 1.0,
+              "recall": 0.9214876033057852,
+              "f1": 0.9591397849462365,
+              "support": 242
+            },
+            "acc": {
+              "precision": 0.8020833333333334,
+              "recall": 1.0,
+              "f1": 0.8901734104046243,
+              "support": 77
+            },
+            "good": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            },
+            "vgood": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            }
+          },
+          "confusion_matrix": [
+            [
+              223,
+              19,
+              0,
+              0
+            ],
+            [
+              0,
+              77,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              13
+            ]
+          ],
+          "n_samples": 345
+        },
+        "algorithm_2": {
+          "accuracy": 0.9304347826086956,
+          "precision_macro": 0.9093366954323091,
+          "recall_macro": 0.9481541186086642,
+          "f1_macro": 0.9264464168310322,
+          "precision_weighted": 0.9392124459399499,
+          "recall_weighted": 0.9304347826086956,
+          "f1_weighted": 0.9324643398221992,
+          "cohen_kappa": 0.8544764315090161,
+          "mcc": 0.8589230806633891,
+          "per_class": {
+            "unacc": {
+              "precision": 0.9867256637168141,
+              "recall": 0.9214876033057852,
+              "f1": 0.9529914529914529,
+              "support": 242
+            },
+            "acc": {
+              "precision": 0.7934782608695652,
+              "recall": 0.948051948051948,
+              "f1": 0.863905325443787,
+              "support": 77
+            },
+            "good": {
+              "precision": 0.8571428571428571,
+              "recall": 0.9230769230769231,
+              "f1": 0.8888888888888888,
+              "support": 13
+            },
+            "vgood": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            }
+          },
+          "confusion_matrix": [
+            [
+              223,
+              18,
+              1,
+              0
+            ],
+            [
+              3,
+              73,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              13
+            ]
+          ],
+          "n_samples": 345
+        }
+      },
+      {
+        "fold": 5,
+        "thresholds": [
+          15,
+          56,
+          85
+        ],
+        "algorithm_1": {
+          "accuracy": 0.9681159420289855,
+          "precision_macro": 0.9683908045977012,
+          "recall_macro": 0.9886363636363636,
+          "f1_macro": 0.9773148808674561,
+          "precision_weighted": 0.9721472597034816,
+          "recall_weighted": 0.9681159420289855,
+          "f1_weighted": 0.9688210396157322,
+          "cohen_kappa": 0.9324083639083817,
+          "mcc": 0.9348551449985888,
+          "per_class": {
+            "unacc": {
+              "precision": 1.0,
+              "recall": 0.9545454545454546,
+              "f1": 0.9767441860465116,
+              "support": 242
+            },
+            "acc": {
+              "precision": 0.8735632183908046,
+              "recall": 1.0,
+              "f1": 0.9325153374233128,
+              "support": 76
+            },
+            "good": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 14
+            },
+            "vgood": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            }
+          },
+          "confusion_matrix": [
+            [
+              231,
+              11,
+              0,
+              0
+            ],
+            [
+              0,
+              76,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              14,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              13
+            ]
+          ],
+          "n_samples": 345
+        },
+        "algorithm_2": {
+          "accuracy": 0.9217391304347826,
+          "precision_macro": 0.9107981409843111,
+          "recall_macro": 0.8553680171503137,
+          "f1_macro": 0.8732726078286214,
+          "precision_weighted": 0.9270343272378425,
+          "recall_weighted": 0.9217391304347826,
+          "f1_weighted": 0.9218442373816327,
+          "cohen_kappa": 0.8311643587326905,
+          "mcc": 0.8328855193068931,
+          "per_class": {
+            "unacc": {
+              "precision": 0.9702127659574468,
+              "recall": 0.9421487603305785,
+              "f1": 0.9559748427672956,
+              "support": 242
+            },
+            "acc": {
+              "precision": 0.7840909090909091,
+              "recall": 0.9078947368421053,
+              "f1": 0.8414634146341463,
+              "support": 76
+            },
+            "good": {
+              "precision": 0.8888888888888888,
+              "recall": 0.5714285714285714,
+              "f1": 0.6956521739130435,
+              "support": 14
+            },
+            "vgood": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            }
+          },
+          "confusion_matrix": [
+            [
+              228,
+              13,
+              1,
+              0
+            ],
+            [
+              7,
+              69,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              13
+            ]
+          ],
+          "n_samples": 345
+        }
+      }
+    ],
+    "algorithm_1_summary": {
+      "accuracy": {
+        "mean": 0.9537069615481275,
+        "std": 0.01259914500817671,
+        "values": [
+          0.9653179190751445,
+          0.9508670520231214,
+          0.9393063583815029,
+          0.9449275362318841,
+          0.9681159420289855
+        ]
+      },
+      "precision_macro": {
+        "mean": 0.9572839156467239,
+        "std": 0.009673703977206448,
+        "values": [
+          0.9662921348314607,
+          0.9547872340425532,
+          0.9464285714285714,
+          0.9505208333333334,
+          0.9683908045977012
+        ]
+      },
+      "recall_macro": {
+        "mean": 0.9834710743801652,
+        "std": 0.004502994776385004,
+        "values": [
+          0.987603305785124,
+          0.9824380165289256,
+          0.9783057851239669,
+          0.9803719008264463,
+          0.9886363636363636
+        ]
+      },
+      "f1_macro": {
+        "mean": 0.9679842843809414,
+        "std": 0.00817472173626071,
+        "values": [
+          0.9755717786399837,
+          0.9660455564321224,
+          0.9586609071274298,
+          0.9623282988377152,
+          0.9773148808674561
+        ]
+      },
+      "f1_weighted": {
+        "mean": 0.9551529739537319,
+        "std": 0.011922710477985763,
+        "values": [
+          0.9661306143551378,
+          0.9524150502838853,
+          0.9415715552004394,
+          0.9468266103134646,
+          0.9688210396157322
+        ]
+      },
+      "cohen_kappa": {
+        "mean": 0.9036860103074498,
+        "std": 0.025112880328742614,
+        "values": [
+          0.9269502797424258,
+          0.8979935140384648,
+          0.8754179311763798,
+          0.8856599626715973,
+          0.9324083639083817
+        ]
+      }
+    },
+    "algorithm_2_summary": {
+      "accuracy": {
+        "mean": 0.9166775571751696,
+        "std": 0.011727217250976134,
+        "values": [
+          0.9017341040462428,
+          0.9219653179190751,
+          0.9075144508670521,
+          0.9304347826086956,
+          0.9217391304347826
+        ]
+      },
+      "precision_macro": {
+        "mean": 0.8939075585047785,
+        "std": 0.035166051005698605,
+        "values": [
+          0.9236911307673918,
+          0.8912089013632718,
+          0.8345029239766082,
+          0.9093366954323091,
+          0.9107981409843111
+        ]
+      },
+      "recall_macro": {
+        "mean": 0.8882723138105912,
+        "std": 0.04255518498368352,
+        "values": [
+          0.856404958677686,
+          0.9185360094451004,
+          0.8628984651711924,
+          0.9481541186086642,
+          0.8553680171503137
+        ]
+      },
+      "f1_macro": {
+        "mean": 0.885982490325345,
+        "std": 0.03032877074608698,
+        "values": [
+          0.8792481932103585,
+          0.9038821332519265,
+          0.8470631005047865,
+          0.9264464168310322,
+          0.8732726078286214
+        ]
+      },
+      "f1_weighted": {
+        "mean": 0.9183419291547118,
+        "std": 0.011539092902005424,
+        "values": [
+          0.9031001420283902,
+          0.9236980871647669,
+          0.9106028393765695,
+          0.9324643398221992,
+          0.9218442373816327
+        ]
+      },
+      "cohen_kappa": {
+        "mean": 0.8231662267337263,
+        "std": 0.025687251928952815,
+        "values": [
+          0.7887895436101835,
+          0.8348623853211009,
+          0.8065384144956405,
+          0.8544764315090161,
+          0.8311643587326905
+        ]
+      }
+    },
+    "thresholds_by_fold": [
+      [
+        15,
+        56,
+        85
+      ],
+      [
+        15,
+        55,
+        85
+      ],
+      [
+        15,
+        55,
+        85
+      ],
+      [
+        15,
+        55,
+        85
+      ],
+      [
+        15,
+        56,
+        85
+      ]
+    ]
+  },
+  "algorithm_1_rules": [
+    {
+      "rule_id": "R1",
+      "condition": "safety = low",
+      "conclusion": "unacc",
+      "rationale": "Safety veto: a car with low estimated safety is never acceptable."
+    },
+    {
+      "rule_id": "R2",
+      "condition": "persons = 2",
+      "conclusion": "unacc",
+      "rationale": "Capacity veto: two-seat cars fail the minimum family-capacity requirement."
+    },
+    {
+      "rule_id": "R3",
+      "condition": "doors = 2 AND lug_boot = small AND persons = more",
+      "conclusion": "unacc",
+      "rationale": "Comfort veto: three or more passengers cannot be carried comfortably."
+    },
+    {
+      "rule_id": "R4",
+      "condition": "buying = vhigh AND maint in {high, vhigh}",
+      "conclusion": "unacc",
+      "rationale": "Extreme ownership cost veto."
+    },
+    {
+      "rule_id": "R5",
+      "condition": "buying = high AND maint = vhigh",
+      "conclusion": "unacc",
+      "rationale": "Extreme maintenance cost veto."
+    },
+    {
+      "rule_id": "R6",
+      "condition": "safety = high AND price pair in LOW_COST_PAIRS AND comfort = high",
+      "conclusion": "vgood",
+      "rationale": "Best-case profile: high safety, low-to-moderate cost and high comfort."
+    },
+    {
+      "rule_id": "R7",
+      "condition": "safety = high AND price pair in AFFORDABLE_PAIRS",
+      "conclusion": "good",
+      "rationale": "High safety with an affordable price pair is good even when comfort is not high."
+    },
+    {
+      "rule_id": "R8",
+      "condition": "safety = med AND price pair in AFFORDABLE_PAIRS AND comfort = high",
+      "conclusion": "good",
+      "rationale": "High comfort and affordability compensate for medium safety."
+    },
+    {
+      "rule_id": "R9",
+      "condition": "otherwise",
+      "conclusion": "acc",
+      "rationale": "Default class for cars that pass the vetoes but do not qualify as good."
+    }
+  ],
+  "algorithm_2_rules": [
+    {
+      "rule_id": "S1",
+      "condition": "safety = low",
+      "weight": -100,
+      "rationale": "A severe safety penalty makes an unsafe car very unlikely to pass."
+    },
+    {
+      "rule_id": "S2",
+      "condition": "persons = 2",
+      "weight": -100,
+      "rationale": "Two-seat cars lose almost all practical utility points."
+    },
+    {
+      "rule_id": "S3",
+      "condition": "safety = high",
+      "weight": 30,
+      "rationale": "High safety is the strongest positive evidence."
+    },
+    {
+      "rule_id": "S4",
+      "condition": "safety = med",
+      "weight": 5,
+      "rationale": "Medium safety provides a small positive contribution."
+    },
+    {
+      "rule_id": "S5",
+      "condition": "price pair in LOW_COST_PAIRS",
+      "weight": 15,
+      "rationale": "Affordable purchase and maintenance costs add value."
+    },
+    {
+      "rule_id": "S6",
+      "condition": "price pair in neither LOW_COST_PAIRS nor MID_COST_PAIRS",
+      "weight": -15,
+      "rationale": "Very expensive price pairs attract a penalty."
+    },
+    {
+      "rule_id": "S7",
+      "condition": "lug_boot = big",
+      "weight": 15,
+      "rationale": "A large boot strongly supports family practicality."
+    },
+    {
+      "rule_id": "S8",
+      "condition": "lug_boot = med",
+      "weight": 5,
+      "rationale": "A medium boot is mildly positive."
+    },
+    {
+      "rule_id": "S9",
+      "condition": "lug_boot = small",
+      "weight": -5,
+      "rationale": "A small boot is mildly negative."
+    },
+    {
+      "rule_id": "S10",
+      "condition": "doors in {4, 5more}",
+      "weight": 5,
+      "rationale": "Four or more doors improve access and comfort."
+    },
+    {
+      "rule_id": "S11",
+      "condition": "doors = 2",
+      "weight": -5,
+      "rationale": "Two doors reduce practicality."
+    },
+    {
+      "rule_id": "S12",
+      "condition": "persons = more",
+      "weight": 5,
+      "rationale": "Capacity for more than four people adds utility."
+    },
+    {
+      "rule_id": "S13",
+      "condition": "safety = high AND price pair in LOW_COST_PAIRS AND comfort = high",
+      "weight": 40,
+      "rationale": "The strongest positive interaction: safe, affordable and comfortable."
+    },
+    {
+      "rule_id": "S14",
+      "condition": "safety = high AND price pair in AFFORDABLE_PAIRS AND comfort is not high",
+      "weight": 25,
+      "rationale": "A safe, affordable but less comfortable car is good rather than very good."
+    },
+    {
+      "rule_id": "S15",
+      "condition": "safety = med AND price pair in AFFORDABLE_PAIRS AND comfort = high",
+      "weight": 20,
+      "rationale": "Comfort and affordability can partly compensate for medium safety."
+    }
+  ],
+  "algorithm_2_threshold_grid": {
+    "unacc_acc": [
+      0,
+      30,
+      1
+    ],
+    "acc_good": [
+      40,
+      70,
+      1
+    ],
+    "good_vgood": [
+      75,
+      100,
+      1
+    ]
+  }
+}

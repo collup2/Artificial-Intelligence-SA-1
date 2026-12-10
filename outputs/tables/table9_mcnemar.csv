@@ -1,0 +1,5 @@
+outcome,count
+Both correct,302
+"Algorithm 1 correct, Algorithm 2 wrong",27
+"Algorithm 1 wrong, Algorithm 2 correct",17
+Both wrong,0

@@ -1,0 +1,8 @@
+attribute,role,levels,values
+buying,input feature,4,"high, low, med, vhigh"
+maint,input feature,4,"high, low, med, vhigh"
+doors,input feature,4,"2, 3, 4, 5more"
+persons,input feature,3,"2, 4, more"
+lug_boot,input feature,3,"big, med, small"
+safety,input feature,3,"high, low, med"
+class,target,4,"unacc, acc, good, vgood"

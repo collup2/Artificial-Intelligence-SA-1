@@ -1,0 +1,16 @@
+rule_id,condition,weight,rationale
+S1,safety = low,-100,A severe safety penalty makes an unsafe car very unlikely to pass.
+S2,persons = 2,-100,Two-seat cars lose almost all practical utility points.
+S3,safety = high,30,High safety is the strongest positive evidence.
+S4,safety = med,5,Medium safety provides a small positive contribution.
+S5,price pair in LOW_COST_PAIRS,15,Affordable purchase and maintenance costs add value.
+S6,price pair in neither LOW_COST_PAIRS nor MID_COST_PAIRS,-15,Very expensive price pairs attract a penalty.
+S7,lug_boot = big,15,A large boot strongly supports family practicality.
+S8,lug_boot = med,5,A medium boot is mildly positive.
+S9,lug_boot = small,-5,A small boot is mildly negative.
+S10,"doors in {4, 5more}",5,Four or more doors improve access and comfort.
+S11,doors = 2,-5,Two doors reduce practicality.
+S12,persons = more,5,Capacity for more than four people adds utility.
+S13,safety = high AND price pair in LOW_COST_PAIRS AND comfort = high,40,"The strongest positive interaction: safe, affordable and comfortable."
+S14,safety = high AND price pair in AFFORDABLE_PAIRS AND comfort is not high,25,"A safe, affordable but less comfortable car is good rather than very good."
+S15,safety = med AND price pair in AFFORDABLE_PAIRS AND comfort = high,20,Comfort and affordability can partly compensate for medium safety.

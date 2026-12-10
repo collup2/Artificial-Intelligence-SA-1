@@ -1,0 +1,10 @@
+rule_id,condition,conclusion,rationale
+R1,safety = low,unacc,Safety veto: a car with low estimated safety is never acceptable.
+R2,persons = 2,unacc,Capacity veto: two-seat cars fail the minimum family-capacity requirement.
+R3,doors = 2 AND lug_boot = small AND persons = more,unacc,Comfort veto: three or more passengers cannot be carried comfortably.
+R4,"buying = vhigh AND maint in {high, vhigh}",unacc,Extreme ownership cost veto.
+R5,buying = high AND maint = vhigh,unacc,Extreme maintenance cost veto.
+R6,safety = high AND price pair in LOW_COST_PAIRS AND comfort = high,vgood,"Best-case profile: high safety, low-to-moderate cost and high comfort."
+R7,safety = high AND price pair in AFFORDABLE_PAIRS,good,High safety with an affordable price pair is good even when comfort is not high.
+R8,safety = med AND price pair in AFFORDABLE_PAIRS AND comfort = high,good,High comfort and affordability compensate for medium safety.
+R9,otherwise,acc,Default class for cars that pass the vetoes but do not qualify as good.
